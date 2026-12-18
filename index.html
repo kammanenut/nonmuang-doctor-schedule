@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
-  <title>ตารางออกตรวจ & วันลาแพทย์ — รพ.สต.บ้านโนนม่วง</title>
+  <title>ตารางแพทย์ — รพ.สต.บ้านโนนม่วง</title>
   <style>
     :root {
       --bg: #e2e8e5;
@@ -498,7 +498,7 @@
 
     <!-- Admin Control Bar -->
     <div id="adminBar" class="admin-bar">
-      <div><strong>โหมดผู้จัดทำ</strong> — แก้ไขวันลาใน Google Sheets เพื่อให้ทุกคนเห็นตรงกัน (รูปแพทย์และพื้นหลังเปลี่ยนผ่านไฟล์บน GitHub เท่านั้น)</div>
+      <div><strong>โหมดผู้จัดทำ</strong> — แก้ไขวันลาในหน้าเว็บแล้วส่งไปอัปเดต Google Sheets อัตโนมัติ (รูปแพทย์และพื้นหลังเปลี่ยนผ่านไฟล์บน GitHub เท่านั้น)</div>
       <div class="admin-actions">
         <button class="btn-sm" id="btnExport">ส่งออก JSON</button>
         <button class="btn-sm" id="btnImport">นำเข้า JSON</button>
@@ -570,7 +570,7 @@
   <!-- Edit Day Modal -->
   <div class="modal-bg" id="editModal">
     <div class="modal">
-      <h3 id="editTitle">แก้ไขข้อมูล (เฉพาะเครื่องนี้)</h3>
+      <h3 id="editTitle">แก้ไขข้อมูลและส่งไป Google Sheets</h3>
       <label class="check-row">
         <input type="checkbox" id="edLeave" />
         <span>หมอลา</span>
@@ -606,11 +606,13 @@
   <script>
     // === ค่าตั้งต้นหลัก ===
     const REMOTE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSrqY-52qJhtfvuZ0fg9Pv0oxbXxCoBcPKaiSjvMemU2RxllRW1vsWAXCaTaI8-i74LFJxCyzn_ZsNa/pub?gid=0&single=true&output=csv";
+    const APPS_SCRIPT_URL = ""; // วางลิงก์ Web App ที่ลงท้ายด้วย /exec
+    const SHEET_WRITE_TOKEN = ""; // ใส่รหัสลับเดียวกับ SECRET_TOKEN ใน Apps Script
     const DEFAULT_REMOTE_PHOTO = "./mholin.png";
     const DEFAULT_REMOTE_HEADER_BG = "./ปก.png";
 
     const PASSCODE = "000426700";
-    const STORAGE_KEY = "nonmuang_doctor_schedule_v7";
+    const STORAGE_KEY = "nonmuang_doctor_schedule_v8";
     const TH_MONTHS = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
     const TH_DAYS = ["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"];
 
@@ -780,6 +782,17 @@
         statusEl.textContent = `ซิงก์ไม่สำเร็จ (${e.message}) — แสดงข้อมูลสำรองในเครื่อง`;
       }
       renderAll();
+    }
+
+    async function pushToSheet(payload) {
+      if (!APPS_SCRIPT_URL) return { skipped: true };
+      await fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ token: SHEET_WRITE_TOKEN, ...payload })
+      });
+      return { sent: true };
     }
 
     function renderHeader() {
@@ -1020,17 +1033,30 @@
 
     // Edit Modal actions
     document.getElementById("edCancel").onclick = () => document.getElementById("editModal").classList.remove("show");
-    document.getElementById("edReset").onclick = () => {
-      delete state.overrides[editingKey];
+    document.getElementById("edReset").onclick = async () => {
+      const key = editingKey;
+      delete state.overrides[key];
+      delete remoteOverrides[key];
       saveState();
       document.getElementById("editModal").classList.remove("show");
       renderAll();
+      if (!APPS_SCRIPT_URL) return;
+      const statusEl = document.getElementById("syncStatus");
+      statusEl.textContent = "กำลังลบรายการใน Google Sheets...";
+      try {
+        await pushToSheet({ action: "delete", date: key });
+        statusEl.textContent = "ส่งคำขอลบไป Google Sheets แล้ว (รอแคช CSV)";
+        setTimeout(syncFromSheet, 2500);
+      } catch (err) {
+        statusEl.textContent = "คืนค่าในเครื่องแล้ว แต่ส่งลบไป Google Sheets ไม่สำเร็จ";
+      }
     };
-    document.getElementById("edSave").onclick = () => {
+    document.getElementById("edSave").onclick = async () => {
+      const key = editingKey;
       const holidayVal = document.getElementById("edHoliday").value.trim();
-      const [ey, em, ed] = editingKey.split("-").map(Number);
+      const [ey, em, ed] = key.split("-").map(Number);
       const isTueHoliday = holidayVal && new Date(ey, em - 1, ed).getDay() === 2;
-      state.overrides[editingKey] = {
+      const entry = {
         leave: document.getElementById("edLeave").checked,
         holiday: holidayVal,
         clinic: isTueHoliday ? "" : document.getElementById("edClinic").value.trim(),
@@ -1038,9 +1064,25 @@
         consult2: document.getElementById("edConsult2").value.trim(),
         note: document.getElementById("edNote").value.trim()
       };
+      state.overrides[key] = entry;
       saveState();
       document.getElementById("editModal").classList.remove("show");
       renderAll();
+
+      if (!APPS_SCRIPT_URL) return;
+      const statusEl = document.getElementById("syncStatus");
+      statusEl.textContent = "กำลังบันทึกลง Google Sheets...";
+      try {
+        await pushToSheet({ action: "upsert", date: key, ...entry });
+        statusEl.textContent = "บันทึกลง Google Sheets แล้ว (กำลังรออัปเดต CSV)";
+        setTimeout(async () => {
+          delete state.overrides[key];
+          saveState();
+          await syncFromSheet();
+        }, 2500);
+      } catch (err) {
+        statusEl.textContent = "บันทึกในเครื่องแล้ว แต่ส่งไป Google Sheets ไม่สำเร็จ";
+      }
     };
 
     // Export / Import JSON
