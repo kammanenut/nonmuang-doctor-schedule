@@ -171,8 +171,7 @@
       color: var(--warn-ink);
     }
     .admin-bar.show { display: block; }
-    .admin-group-label { font-size: 11px; font-weight: 700; margin-top: 8px; color: #78350f; }
-    .admin-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+    .admin-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .btn-sm {
       border: 1px solid #d1d5db;
       background: #fff;
@@ -463,60 +462,6 @@
     .err { color: #b91c1c; font-size: 12px; margin-top: 4px; min-height: 16px; }
     .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
 
-    /* Cropper */
-    .crop-hint { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
-    .crop-stage {
-      position: relative;
-      width: 100%;
-      height: 260px;
-      background: #111827;
-      border-radius: 12px;
-      overflow: hidden;
-      touch-action: none;
-      user-select: none;
-      cursor: grab;
-    }
-    .crop-stage:active { cursor: grabbing; }
-    .crop-stage img {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform-origin: center center;
-      pointer-events: none;
-      max-width: none;
-    }
-    .crop-mask {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .crop-frame.circle {
-      width: 190px;
-      height: 190px;
-      border-radius: 50%;
-      border: 3px solid #fff;
-      box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.55);
-    }
-    .crop-frame.banner {
-      width: 94%;
-      aspect-ratio: 16 / 5;
-      border-radius: 12px;
-      border: 2.5px solid #fff;
-      box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.55);
-    }
-    .zoom-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 10px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .zoom-row input[type="range"] { flex: 1; accent-color: var(--brand); }
-
     .footer-note {
       text-align: center;
       font-size: 11.5px;
@@ -553,22 +498,7 @@
 
     <!-- Admin Control Bar -->
     <div id="adminBar" class="admin-bar">
-      <div><strong>โหมดผู้จัดทำ</strong> — แก้ไขวันลาใน Google Sheets เพื่อให้ทุกคนเห็นตรงกัน หรือแตะวันที่เพื่อทดลองแก้ในเครื่องนี้</div>
-      <div class="admin-group-label">รูปแพทย์</div>
-      <div class="admin-actions">
-        <button class="btn-sm primary" id="btnUploadPhoto">อัปโหลด &amp; จัดรูปหมอ</button>
-        <input type="file" id="photoFileInput" accept="image/*" style="display:none" />
-        <button class="btn-sm" id="btnUrlPhoto">วางลิงก์ &amp; จัดรูป</button>
-        <button class="btn-sm" id="btnRemovePhoto">ลบรูปหมอ</button>
-      </div>
-      <div class="admin-group-label">พื้นหลังส่วนหัวด้านบน (หากไม่ใส่จะเป็นสีเขียว)</div>
-      <div class="admin-actions">
-        <button class="btn-sm primary" id="btnUploadBg">อัปโหลด &amp; จัดพื้นหลัง</button>
-        <input type="file" id="bgFileInput" accept="image/*" style="display:none" />
-        <button class="btn-sm" id="btnUrlBg">วางลิงก์ &amp; จัดพื้นหลัง</button>
-        <button class="btn-sm" id="btnRemoveBg">คืนค่าสีเขียว</button>
-      </div>
-      <div class="admin-group-label">สำรองข้อมูล / ออกจากโหมดแก้ไข</div>
+      <div><strong>โหมดผู้จัดทำ</strong> — แก้ไขวันลาใน Google Sheets เพื่อให้ทุกคนเห็นตรงกัน (รูปแพทย์และพื้นหลังเปลี่ยนผ่านไฟล์บน GitHub เท่านั้น)</div>
       <div class="admin-actions">
         <button class="btn-sm" id="btnExport">ส่งออก JSON</button>
         <button class="btn-sm" id="btnImport">นำเข้า JSON</button>
@@ -597,7 +527,7 @@
       <span class="legend-item"><span class="dot clinic"></span>ออกตรวจ</span>
       <span class="legend-item"><span class="dot consult"></span>รับให้คำปรึกษา</span>
       <span class="legend-item"><span class="dot leave"></span>หมอลา</span>
-      <span class="legend-item"><strong style="color:#b91c1c">*</strong> วันหยุดราชการ (เข้มขึ้น 12%, อังคารไม่ออกตรวจ)</span>
+      <span class="legend-item"><strong style="color:#b91c1c">*</strong> วันหยุดราชการ </span>
     </div>
 
     <!-- Calendar View -->
@@ -673,30 +603,6 @@
     </div>
   </div>
 
-  <!-- Image Cropper Modal -->
-  <div class="modal-bg" id="cropModal">
-    <div class="modal">
-      <h3 id="cropTitle">จัดตำแหน่งรูปภาพ</h3>
-      <div class="crop-hint">ใช้นิ้วหรือเมาส์ลากขยับรูปให้อยู่ในกรอบที่ต้องการ แล้วเลื่อนแถบซูม</div>
-      <div class="crop-stage" id="cropStage">
-        <img id="cropImg" alt="ตัวอย่างการจัดรูป" crossorigin="anonymous" />
-        <div class="crop-mask">
-          <div class="crop-frame circle" id="cropFrame"></div>
-        </div>
-      </div>
-      <div class="zoom-row">
-        <span>ซูม</span>
-        <input type="range" id="cropZoom" min="1" max="3" step="0.02" value="1" />
-        <span id="cropZoomVal">100%</span>
-      </div>
-      <div class="modal-foot">
-        <button class="btn-sm" id="cropReset">รีเซ็ตตำแหน่ง</button>
-        <button class="btn-sm" id="cropCancel">ยกเลิก</button>
-        <button class="btn-sm primary" id="cropSave">บันทึกรูปนี้</button>
-      </div>
-    </div>
-  </div>
-
   <script>
     // === ค่าตั้งต้นหลัก ===
     const REMOTE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSrqY-52qJhtfvuZ0fg9Pv0oxbXxCoBcPKaiSjvMemU2RxllRW1vsWAXCaTaI8-i74LFJxCyzn_ZsNa/pub?gid=0&single=true&output=csv";
@@ -704,7 +610,7 @@
     const DEFAULT_REMOTE_HEADER_BG = "./ปก.png";
 
     const PASSCODE = "000426700";
-    const STORAGE_KEY = "nonmuang_doctor_schedule_v6";
+    const STORAGE_KEY = "nonmuang_doctor_schedule_v7";
     const TH_MONTHS = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
     const TH_DAYS = ["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"];
 
@@ -823,16 +729,14 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const p = JSON.parse(raw);
-          return {
-            overrides: p.overrides || {},
-            photo: p.photo || DEFAULT_REMOTE_PHOTO,
-            headerBg: p.headerBg || DEFAULT_REMOTE_HEADER_BG
-          };
+          return { overrides: p.overrides || {} };
         }
       } catch (e) {}
-      return { overrides: {}, photo: DEFAULT_REMOTE_PHOTO, headerBg: DEFAULT_REMOTE_HEADER_BG };
+      return { overrides: {} };
     }
-    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ overrides: state.overrides || {} }));
+    }
     function pad(n) { return String(n).padStart(2, "0"); }
     function formatKey(y, m, d) { return `${y}-${pad(m + 1)}-${pad(d)}`; }
 
@@ -858,7 +762,7 @@
       return `วัน${TH_DAYS[new Date(y, m - 1, d).getDay()]}ที่ ${d} ${TH_MONTHS[m - 1]} ${y + 543}`;
     }
 
-async function syncFromSheet() {
+    async function syncFromSheet() {
       const statusEl = document.getElementById("syncStatus");
       if (!REMOTE_CSV_URL) {
         statusEl.textContent = "โหมดข้อมูลในเครื่อง (ยังไม่ได้ใส่ REMOTE_CSV_URL)";
@@ -880,23 +784,23 @@ async function syncFromSheet() {
 
     function renderHeader() {
       const avatar = document.getElementById("doctorAvatar");
-      if (state.photo) {
-        avatar.innerHTML = `<img src="${state.photo}" alt="รูป พญ.ธัญญารัตน์" onerror="this.parentElement.innerHTML='${DEFAULT_SVG.replace(/"/g, '&quot;').replace(/\n/g, '')}'" />`;
+      if (DEFAULT_REMOTE_PHOTO) {
+        avatar.innerHTML = `<img src="${DEFAULT_REMOTE_PHOTO}" alt="รูป พญ.ธัญญารัตน์" onerror="this.parentElement.innerHTML='${DEFAULT_SVG.replace(/"/g, '&quot;').replace(/\n/g, '')}'" />`;
       } else {
         avatar.innerHTML = DEFAULT_SVG;
       }
       const headerBox = document.getElementById("headerBox");
-      if (state.headerBg) {
+      if (DEFAULT_REMOTE_HEADER_BG) {
         const testImg = new Image();
         testImg.onload = () => {
-          headerBox.style.backgroundImage = `url("${state.headerBg}")`;
+          headerBox.style.backgroundImage = `url("${DEFAULT_REMOTE_HEADER_BG}")`;
           headerBox.classList.add("has-bg");
         };
         testImg.onerror = () => {
           headerBox.style.backgroundImage = "";
           headerBox.classList.remove("has-bg");
         };
-        testImg.src = state.headerBg;
+        testImg.src = DEFAULT_REMOTE_HEADER_BG;
       } else {
         headerBox.style.backgroundImage = "";
         headerBox.classList.remove("has-bg");
@@ -1139,154 +1043,9 @@ async function syncFromSheet() {
       renderAll();
     };
 
-    // Cropper logic
-    const cropModal = document.getElementById("cropModal");
-    const cropStage = document.getElementById("cropStage");
-    const cropImg = document.getElementById("cropImg");
-    const cropFrame = document.getElementById("cropFrame");
-    const cropZoom = document.getElementById("cropZoom");
-    const cropZoomVal = document.getElementById("cropZoomVal");
-
-    let cropTarget = "photo";
-    let cropX = 0, cropY = 0, cropScale = 1;
-    let dragging = false, startX = 0, startY = 0;
-
-    function applyCropTransform() {
-      cropImg.style.transform = `translate(calc(-50% + ${cropX}px), calc(-50% + ${cropY}px)) scale(${cropScale})`;
-      cropZoomVal.textContent = `${Math.round(cropScale * 100)}%`;
-    }
-
-    function openCropper(target, src) {
-      cropTarget = target;
-      cropX = 0; cropY = 0; cropScale = 1;
-      cropZoom.value = "1";
-      document.getElementById("cropTitle").textContent =
-        target === "photo" ? "จัดตำแหน่งรูปแพทย์ (วงกลม)" : "จัดตำแหน่งภาพพื้นหลังส่วนหัว";
-      cropFrame.className = "crop-frame " + (target === "photo" ? "circle" : "banner");
-      cropImg.onload = () => {
-        const stageW = cropStage.clientWidth || 360;
-        const stageH = cropStage.clientHeight || 260;
-        const ratio = Math.max(stageW / cropImg.naturalWidth, stageH / cropImg.naturalHeight);
-        cropImg.style.width = `${cropImg.naturalWidth * ratio}px`;
-        cropImg.style.height = `${cropImg.naturalHeight * ratio}px`;
-        applyCropTransform();
-      };
-      cropImg.onerror = () => {
-        alert("ไม่สามารถโหลดรูปภาพนี้ได้ (อาจติดสิทธิ์ CORS หรือลิงก์ไม่ถูกต้อง)");
-        cropModal.classList.remove("show");
-      };
-      cropImg.src = src;
-      cropModal.classList.add("show");
-    }
-
-    cropStage.addEventListener("pointerdown", e => {
-      dragging = true;
-      startX = e.clientX - cropX;
-      startY = e.clientY - cropY;
-      cropStage.setPointerCapture(e.pointerId);
-    });
-    cropStage.addEventListener("pointermove", e => {
-      if (!dragging) return;
-      cropX = e.clientX - startX;
-      cropY = e.clientY - startY;
-      applyCropTransform();
-    });
-    cropStage.addEventListener("pointerup", () => { dragging = false; });
-    cropStage.addEventListener("pointercancel", () => { dragging = false; });
-
-    cropZoom.addEventListener("input", () => {
-      cropScale = parseFloat(cropZoom.value) || 1;
-      applyCropTransform();
-    });
-    document.getElementById("cropReset").onclick = () => {
-      cropX = 0; cropY = 0; cropScale = 1; cropZoom.value = "1";
-      applyCropTransform();
-    };
-    document.getElementById("cropCancel").onclick = () => cropModal.classList.remove("show");
-
-    document.getElementById("cropSave").onclick = () => {
-      const isPhoto = cropTarget === "photo";
-      const outW = isPhoto ? 320 : 960;
-      const outH = isPhoto ? 320 : 300;
-      const frameRect = cropFrame.getBoundingClientRect();
-      const stageRect = cropStage.getBoundingClientRect();
-
-      const canvas = document.createElement("canvas");
-      canvas.width = outW;
-      canvas.height = outH;
-      const ctx = canvas.getContext("2d");
-
-      const dispW = cropImg.clientWidth * cropScale;
-      const dispH = cropImg.clientHeight * cropScale;
-      const imgCenterX = stageRect.width / 2 + cropX;
-      const imgCenterY = stageRect.height / 2 + cropY;
-      const imgLeft = imgCenterX - dispW / 2;
-      const imgTop = imgCenterY - dispH / 2;
-
-      const frameLeft = frameRect.left - stageRect.left;
-      const frameTop = frameRect.top - stageRect.top;
-
-      const scaleX = outW / frameRect.width;
-      const scaleY = outH / frameRect.height;
-
-      try {
-        ctx.drawImage(
-          cropImg,
-          (imgLeft - frameLeft) * scaleX,
-          (imgTop - frameTop) * scaleY,
-          dispW * scaleX,
-          dispH * scaleY
-        );
-        const dataUrl = canvas.toDataURL("image/jpeg", 0.88);
-        if (isPhoto) state.photo = dataUrl;
-        else state.headerBg = dataUrl;
-        saveState();
-        renderHeader();
-        cropModal.classList.remove("show");
-      } catch (err) {
-        alert("ไม่สามารถบันทึกรูปจากลิงก์ภายนอกได้ แนะนำให้อัปโหลดไฟล์รูปจากเครื่องแทนครับ");
-      }
-    };
-
-    // Doctor photo controls
-    document.getElementById("btnUploadPhoto").onclick = () => document.getElementById("photoFileInput").click();
-    document.getElementById("photoFileInput").onchange = e => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => openCropper("photo", reader.result);
-      reader.readAsDataURL(file);
-      e.target.value = "";
-    };
-    document.getElementById("btnUrlPhoto").onclick = () => {
-      const url = prompt("วางลิงก์รูปแพทย์ (URL):");
-      if (url && url.trim()) openCropper("photo", url.trim());
-    };
-    document.getElementById("btnRemovePhoto").onclick = () => {
-      state.photo = ""; saveState(); renderHeader();
-    };
-
-    // Header background controls
-    document.getElementById("btnUploadBg").onclick = () => document.getElementById("bgFileInput").click();
-    document.getElementById("bgFileInput").onchange = e => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => openCropper("headerBg", reader.result);
-      reader.readAsDataURL(file);
-      e.target.value = "";
-    };
-    document.getElementById("btnUrlBg").onclick = () => {
-      const url = prompt("วางลิงก์ภาพพื้นหลังส่วนหัว (URL):");
-      if (url && url.trim()) openCropper("headerBg", url.trim());
-    };
-    document.getElementById("btnRemoveBg").onclick = () => {
-      state.headerBg = ""; saveState(); renderHeader();
-    };
-
     // Export / Import JSON
     document.getElementById("btnExport").onclick = () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const blob = new Blob([JSON.stringify({ overrides: state.overrides || {} }, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = "doctor_schedule_backup.json";
@@ -1301,11 +1060,7 @@ async function syncFromSheet() {
         try {
           const parsed = JSON.parse(reader.result);
           if (parsed && typeof parsed === "object") {
-            state = {
-              overrides: parsed.overrides || {},
-              photo: parsed.photo || "",
-              headerBg: parsed.headerBg || ""
-            };
+            state = { overrides: parsed.overrides || {} };
             saveState();
             renderAll();
             alert("นำเข้าข้อมูลเรียบร้อยแล้ว");
