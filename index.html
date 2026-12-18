@@ -858,7 +858,7 @@
       return `วัน${TH_DAYS[new Date(y, m - 1, d).getDay()]}ที่ ${d} ${TH_MONTHS[m - 1]} ${y + 543}`;
     }
 
-    async function syncFromSheet() {
+async function syncFromSheet() {
       const statusEl = document.getElementById("syncStatus");
       if (!REMOTE_CSV_URL) {
         statusEl.textContent = "โหมดข้อมูลในเครื่อง (ยังไม่ได้ใส่ REMOTE_CSV_URL)";
@@ -871,8 +871,7 @@
         const res = await fetch(`${REMOTE_CSV_URL}${sep}_t=${Date.now()}`);
         if (!res.ok) throw new Error("HTTP " + res.status);
         remoteOverrides = parseSheetCsv(await res.text());
-        const count = Object.keys(remoteOverrides).length;
-        statusEl.textContent = `ซิงก์ล่าสุด: ${new Date().toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" })} น. (${count} รายการ)`;
+        statusEl.textContent = `ซิงก์ล่าสุด: ${new Date().toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" })} น.`;
       } catch (e) {
         statusEl.textContent = `ซิงก์ไม่สำเร็จ (${e.message}) — แสดงข้อมูลสำรองในเครื่อง`;
       }
