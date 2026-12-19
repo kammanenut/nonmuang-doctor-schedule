@@ -701,7 +701,7 @@
           cls.push("is-holiday");
           monthSummary.push(`* วันที่ ${d}: ${info.holiday}${dow === 2 ? " (งดออกตรวจ)" : ""}`);
         }
-        if (info.observance) monthSummary.push(`• วันที่ ${d} : ${info.observance}`);
+        if (info.observance) monthSummary.push(`• วันที่ ${d}: ${info.observance}`);
         if (key === todayKey) cls.push("today");
         if (key === selectedKey) cls.push("selected");
         if (info.leave) cls.push("is-leave");
