@@ -283,7 +283,7 @@
     </div>
 
     <div class="notice">
-      <strong>แจ้งเพื่อทราบ:</strong> ตอบข้อซักถามแนวทางการรักษาพยาบาลเบื้องต้นโดยเจ้าหน้าที่ประจำหน่วยบริการภายใต้การดูแลของแพทย์
+      <strong>แจ้งเพื่อทราบ:</strong> ตอบข้อซักถามแนวทางการรักษาพยาบาลเบื้องต้นทุกวันไม่เว้นวันหยุดราชการ โดยเจ้าหน้าที่ประจำหน่วยบริการ<strong>ภายใต้การดูแลของแพทย์<strong> 
     </div>
 
     <div class="sync-bar">
@@ -320,7 +320,7 @@
       <span class="legend-item"><span class="swatch gray"></span>เสาร์–อาทิตย์</span>
       <span class="legend-item"><span class="dot clinic"></span>ออกตรวจ</span>
       <span class="legend-item"><span class="dot consult"></span>รับให้คำปรึกษา</span>
-      <span class="legend-item"><span class="dot leave"></span>หมอลา</span>
+      <span class="legend-item"><span class="dot leave"></span>แพทย์ลา</span>
       <span class="legend-item"><strong style="color:#b91c1c">*</strong> วันหยุดราชการ </span>
     </div>
 
@@ -365,7 +365,7 @@
       <h3 id="editTitle">แก้ไขข้อมูลและส่งไป Google Sheets</h3>
       <label class="check-row">
         <input type="checkbox" id="edLeave" />
-        <span>หมอลา</span>
+        <span>แพทย์ลา</span>
       </label>
 
       <div class="field">
@@ -498,7 +498,7 @@
         return -1;
       };
       const iDate = idx("วันที่", "date");
-      const iLeave = idx("หมอลา", "leave");
+      const iLeave = idx("แพทย์ลา", "leave");
       const iHoliday = idx("วันหยุด", "holiday");
       const iClinic = idx("เวลาออกตรวจ", "clinic");
       const iConsult1 = idx("ให้คำปรึกษาในเวลา", "consult1");
@@ -511,7 +511,7 @@
         const date = iDate >= 0 ? (cols[iDate] || "").trim() : "";
         if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
         const entry = {
-          leave: /^(ใช่|true|1|yes|ลา|หมอลา)$/i.test(iLeave >= 0 ? (cols[iLeave] || "").trim() : ""),
+          leave: /^(ใช่|true|1|yes|ลา|แพทย์ลา)$/i.test(iLeave >= 0 ? (cols[iLeave] || "").trim() : ""),
           holiday: iHoliday >= 0 ? (cols[iHoliday] || "").trim() : "",
           note: iNote >= 0 ? (cols[iNote] || "").trim() : ""
         };
@@ -747,13 +747,13 @@
       const holBadge = info.holiday ? `<span class="badge holiday">* ${info.holiday}</span>` : "";
       const obsBadge = info.observance ? `<span class="badge obs">${info.observance}</span>` : "";
       const badge = info.leave
-        ? `<span class="badge leave">หมอลา</span>`
+        ? `<span class="badge leave">แพทย์ลา</span>`
         : info.clinic
           ? `<span class="badge clinic">ออกตรวจและให้คำปรึกษา</span>`
           : `<span class="badge consult">รับให้คำปรึกษา</span>`;
       let body = "";
       if (info.leave) {
-        body += `<div class="slot"><div><strong style="color:#b91c1c">หมอลา</strong></div></div>`;
+        body += `<div class="slot"><div><strong style="color:#b91c1c">แพทย์ลา</strong></div></div>`;
       } else {
         if (info.clinic) {
           body += `<div class="slot"><div><span class="badge clinic">ออกตรวจ</span> รพ.สต.บ้านโนนม่วง</div><div class="slot-time">${info.clinic}</div></div>`;
@@ -783,10 +783,10 @@
         const dow = new Date(curYear, curMonth, d).getDay();
         const isWeekend = (dow === 0 || dow === 6);
         const info = getDayData(curYear, curMonth, d);
-        const badge = info.leave ? `<span class="badge leave">หมอลา</span>` : info.clinic ? `<span class="badge clinic">ออกตรวจและให้คำปรึกษา</span>` : `<span class="badge consult">รับให้คำปรึกษา</span>`;
+        const badge = info.leave ? `<span class="badge leave">แพทย์ลา</span>` : info.clinic ? `<span class="badge clinic">ออกตรวจและให้คำปรึกษา</span>` : `<span class="badge consult">รับให้คำปรึกษา</span>`;
         const holText = info.holiday ? ` <strong style="color:${info.leave ? "#fef08a" : "#b91c1c"}">* ${info.holiday}</strong>` : "";
         const obsText = info.observance ? ` <span class="badge obs">${info.observance}</span>` : "";
-        const desc = info.leave ? "หมอลา" : [
+        const desc = info.leave ? "แพทย์ลา" : [
           info.clinic ? `ออกตรวจ ${info.clinic}` : (dow === 2 && info.holiday ? "วันหยุดราชการ (ไม่ออกตรวจ)" : ""),
           (info.consult1 || info.consult2) ? `ให้คำปรึกษา ${[info.consult1, info.consult2].filter(Boolean).join(" / ")}` : ""
         ].filter(Boolean).join(" • ");
