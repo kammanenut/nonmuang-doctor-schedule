@@ -66,182 +66,83 @@
       pointer-events: none;
     }
     .header.has-bg::before { opacity: 1; }
-    .header-top {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .header-top { position: relative; z-index: 1; display: flex; align-items: center; gap: 14px; }
     .avatar-frame {
-      width: 72px;
-      height: 72px;
-      min-width: 72px;
-      border-radius: 50%;
-      border: 3px solid rgba(255,255,255,0.92);
-      background: #e6f2ed;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 72px; height: 72px; min-width: 72px; border-radius: 50%;
+      border: 3px solid rgba(255,255,255,0.92); background: #e6f2ed;
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
       box-shadow: 0 4px 12px rgba(0,0,0,0.2);
     }
     .avatar-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .header-info { flex: 1; min-width: 0; padding-right: 52px; }
     .clinic-tag {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.2px;
-      background: rgba(255,255,255,0.22);
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-bottom: 4px;
-      backdrop-filter: blur(2px);
+      font-size: 11px; font-weight: 600; background: rgba(255,255,255,0.22);
+      display: inline-block; padding: 2px 8px; border-radius: 999px; margin-bottom: 4px;
     }
-    .header h1 {
-      margin: 0;
-      font-size: 16.5px;
-      line-height: 1.3;
-      font-weight: 700;
-      text-shadow: 0 1px 2px rgba(0,0,0,0.25);
-    }
-    .header .sub {
-      margin: 2px 0 0;
-      font-size: 12.5px;
-      opacity: 0.95;
-      text-shadow: 0 1px 2px rgba(0,0,0,0.25);
-    }
+    .header h1 { margin: 0; font-size: 16.5px; line-height: 1.3; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.25); }
+    .header .sub { margin: 2px 0 0; font-size: 12.5px; opacity: 0.95; text-shadow: 0 1px 2px rgba(0,0,0,0.25); }
     .admin-toggle {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      z-index: 2;
-      background: rgba(255,255,255,0.22);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.4);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      backdrop-filter: blur(2px);
+      position: absolute; top: 12px; right: 12px; z-index: 2;
+      background: rgba(255,255,255,0.22); color: #fff; border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
     }
-    .admin-toggle.active {
-      background: #fef3c7;
-      color: #92400e;
-      border-color: #fde68a;
-    }
+    .admin-toggle.active { background: #fef3c7; color: #92400e; border-color: #fde68a; }
 
     /* Notice & Sync bar */
     .notice {
-      background: var(--brand-soft);
-      border: 1px solid #c2dcd0;
-      border-left: 4px solid var(--brand);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin: 12px 0 8px;
-      font-size: 12.5px;
-      color: #133c2f;
+      background: var(--brand-soft); border: 1px solid #c2dcd0; border-left: 4px solid var(--brand);
+      border-radius: 12px; padding: 10px 12px; margin: 12px 0 8px; font-size: 12.5px; color: #133c2f;
     }
-    .notice strong { color: var(--brand-dark); }
     .sync-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 7px 10px;
-      margin-bottom: 10px;
-      font-size: 11.5px;
-      color: var(--muted);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #fff; border: 1px solid var(--line); border-radius: 12px;
+      padding: 7px 10px; margin-bottom: 10px; font-size: 11.5px; color: var(--muted);
     }
 
     /* Admin bar */
     .admin-bar {
-      display: none;
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-line);
-      border-radius: 14px;
-      padding: 12px;
-      margin: 10px 0;
-      font-size: 12.5px;
-      color: var(--warn-ink);
+      display: none; background: var(--warn-bg); border: 1px solid var(--warn-line);
+      border-radius: 14px; padding: 12px; margin: 10px 0; font-size: 12.5px; color: var(--warn-ink);
     }
     .admin-bar.show { display: block; }
     .admin-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .btn-sm {
-      border: 1px solid #d1d5db;
-      background: #fff;
-      color: var(--ink);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
+      border: 1px solid #d1d5db; background: #fff; color: var(--ink);
+      border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
     }
     .btn-sm.primary { background: var(--brand); color: #fff; border-color: var(--brand); }
     .btn-sm.danger { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
 
     /* Controls */
     .month-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 8px 10px;
-      margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 8px 10px; margin-bottom: 10px;
     }
-    .month-title { font-size: 15px; font-weight: 700; color: var(--brand-dark); }
+    .month-nav { display: flex; align-items: center; gap: 6px; }
+    .month-title { font-size: 14.5px; font-weight: 700; color: var(--brand-dark); text-align: center; flex: 1; }
     .nav-btn {
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      width: 34px;
-      height: 34px;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--ink);
-      cursor: pointer;
+      background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+      width: 34px; height: 34px; font-size: 16px; font-weight: 700; color: var(--ink); cursor: pointer;
     }
+    .today-btn {
+      background: var(--brand); border: 1px solid var(--brand-dark); color: #fff;
+      border-radius: 10px; height: 34px; padding: 0 10px; font-size: 12px; font-weight: 700;
+      cursor: pointer; white-space: nowrap;
+    }
+    .today-btn:active { transform: scale(0.97); }
     .view-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: #d1dad5;
-      padding: 4px;
-      border-radius: 12px;
-      margin-bottom: 10px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: #d1dad5; padding: 4px; border-radius: 12px; margin-bottom: 10px;
     }
     .tab-btn {
-      border: none;
-      background: transparent;
-      padding: 7px;
-      border-radius: 9px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
+      border: none; background: transparent; padding: 7px; border-radius: 9px;
+      font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer;
     }
-    .tab-btn.active {
-      background: #fff;
-      color: var(--brand-dark);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-    }
+    .tab-btn.active { background: #fff; color: var(--brand-dark); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
 
     /* Legend */
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 11.5px;
-      color: #3f4f48;
-      margin: 0 2px 10px;
-    }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11.5px; color: #3f4f48; margin: 0 2px 10px; }
     .legend-item { display: inline-flex; align-items: center; gap: 5px; }
     .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
     .dot.clinic { background: var(--clinic); }
@@ -253,180 +154,63 @@
     .swatch.gray { background: var(--weekend); border-color: var(--weekend-line); }
 
     /* Calendar Grid */
-    .cal-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 10px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-    }
-    .weekdays {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      text-align: center;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .days-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 5px;
-    }
+    .cal-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .days-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
     .day-cell {
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      min-height: 58px;
-      padding: 5px 2px 4px;
-      background: #fff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      position: relative;
-      text-align: center;
+      border: 1px solid var(--line); border-radius: 10px; min-height: 58px; padding: 5px 2px 4px;
+      background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      cursor: pointer; position: relative; text-align: center;
     }
     .day-cell.weekday { background: var(--cream); border-color: var(--cream-line); }
     .day-cell.weekend { background: var(--weekend); border-color: var(--weekend-line); }
     .day-cell.weekday.is-holiday { background: var(--cream-holiday); border-color: var(--cream-holiday-line); }
     .day-cell.weekend.is-holiday { background: var(--weekend-holiday); border-color: var(--weekend-holiday-line); }
     .day-cell.empty { border-color: transparent; background: transparent; cursor: default; }
-    .day-cell.selected { border-color: var(--brand); box-shadow: 0 0 0 2px rgba(15,76,58,0.22); }
+    .day-cell.selected { border-color: var(--brand); box-shadow: 0 0 0 2px rgba(15,76,58,0.25); }
     .day-cell.today .day-num {
-      background: var(--brand);
-      color: #fff;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      background: var(--brand); color: #fff; width: 22px; height: 22px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
     }
-    .day-cell.is-leave {
-      background: var(--leave-bg) !important;
-      border-color: #b91c1c !important;
-      color: #fff;
-    }
-    .day-cell.is-leave.is-holiday {
-      background: var(--leave-holiday-bg) !important;
-      border-color: var(--leave-holiday-line) !important;
-    }
+    .day-cell.is-leave { background: var(--leave-bg) !important; border-color: #b91c1c !important; color: #fff; }
+    .day-cell.is-leave.is-holiday { background: var(--leave-holiday-bg) !important; border-color: var(--leave-holiday-line) !important; }
     .day-cell.is-leave .day-num { color: #fff; font-weight: 700; }
     .day-cell.is-leave.today .day-num { background: #fff; color: #b91c1c; }
     .day-cell.is-leave .holiday-star { color: #fef08a; }
     .day-cell.is-leave .holiday-short { color: #fee2e2; }
     .day-cell.is-leave .obs-short { color: #fde68a; }
     .day-num { font-size: 12.5px; font-weight: 600; line-height: 1.2; }
-    .holiday-star {
-      position: absolute;
-      top: 2px;
-      right: 4px;
-      font-size: 13px;
-      font-weight: 800;
-      color: #b91c1c;
-      line-height: 1;
+    .holiday-star { position: absolute; top: 2px; right: 4px; font-size: 13px; font-weight: 800; color: #b91c1c; line-height: 1; }
+    .holiday-short, .obs-short {
+      font-size: 8.5px; line-height: 1.05; font-weight: 700; max-width: 100%;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 2px;
     }
-    .holiday-short {
-      font-size: 8.5px;
-      line-height: 1.05;
-      color: #78350f;
-      font-weight: 700;
-      max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      padding: 0 2px;
-    }
-    .obs-short {
-      font-size: 8px;
-      line-height: 1.05;
-      color: #4b5563;
-      font-weight: 600;
-      max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      padding: 0 2px;
-    }
+    .holiday-short { color: #78350f; }
+    .obs-short { color: #4b5563; font-weight: 600; }
     .dots { display: flex; gap: 3px; align-items: center; }
     .leave-tag { font-size: 9.5px; font-weight: 700; color: #fff; line-height: 1; }
 
-    /* Holiday summary */
-    .holiday-summary {
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--line);
-      font-size: 11.5px;
-      color: var(--muted);
-    }
+    .holiday-summary { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 11.5px; color: var(--muted); }
     .holiday-summary div { margin-bottom: 2px; }
 
-    /* Day Detail Card */
-    .detail-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 14px;
-      margin-top: 12px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-    }
-    .detail-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 6px;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 8px;
-      margin-bottom: 10px;
-    }
+    /* Detail Card */
+    .detail-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-top: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .detail-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 10px; }
     .detail-date { font-size: 15px; font-weight: 700; color: var(--brand-dark); }
     .detail-badges { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
-    .badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      display: inline-block;
-      white-space: nowrap;
-    }
+    .badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; display: inline-block; white-space: nowrap; }
     .badge.clinic { background: var(--clinic-bg); color: var(--clinic); }
     .badge.consult { background: var(--consult-bg); color: var(--consult); }
     .badge.leave { background: var(--leave-bg); color: #fff; }
     .badge.holiday { background: #fde68a; color: #78350f; }
     .badge.obs { background: #f3f4f6; color: #374151; border: 1px solid #d1d5db; }
-    .slot {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 8px 0;
-      border-bottom: 1px dashed var(--line);
-      font-size: 13.5px;
-    }
+    .slot { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 13.5px; }
     .slot:last-child { border-bottom: none; padding-bottom: 0; }
     .slot-time { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; font-size: 13px; }
-    .note-box {
-      background: #f8faf9;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 8px 10px;
-      margin-top: 8px;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
+    .note-box { background: #f8faf9; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin-top: 8px; font-size: 12.5px; color: var(--muted); }
 
     /* List View */
-    .list-item {
-      background: var(--weekend);
-      border: 1px solid var(--weekend-line);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-      cursor: pointer;
-    }
+    .list-item { background: var(--weekend); border: 1px solid var(--weekend-line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; }
     .list-item.weekday { background: var(--cream); border-color: var(--cream-line); }
     .list-item.weekday.is-holiday { background: var(--cream-holiday); border-color: var(--cream-holiday-line); }
     .list-item.weekend.is-holiday { background: var(--weekend-holiday); border-color: var(--weekend-holiday-line); }
@@ -439,59 +223,40 @@
     .list-desc { font-size: 12.5px; color: var(--muted); }
 
     /* Modal */
-    .modal-bg {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.56);
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 60;
-    }
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.56); align-items: center; justify-content: center; padding: 16px; z-index: 60; }
     .modal-bg.show { display: flex; }
-    .modal {
-      background: #fff;
-      width: 100%;
-      max-width: 420px;
-      max-height: 92vh;
-      overflow-y: auto;
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.28);
-    }
+    .modal { background: #fff; width: 100%; max-width: 420px; max-height: 92vh; overflow-y: auto; border-radius: 16px; padding: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.28); }
     .modal h3 { margin: 0 0 10px; font-size: 16px; color: var(--brand-dark); }
     .field { margin-bottom: 10px; }
     .field label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; color: var(--ink); }
     .req-star { color: var(--leave); font-weight: 700; }
-    .field input[type="text"],
-    .field input[type="password"],
-    .field select,
-    .field textarea {
-      width: 100%;
-      border: 1px solid #cbd5e1;
-      border-radius: 9px;
-      padding: 8px 10px;
-      font-size: 14px;
-      font-family: inherit;
-      background: #fff;
+    .field input[type="text"], .field input[type="password"], .field select, .field textarea {
+      width: 100%; border: 1px solid #cbd5e1; border-radius: 9px; padding: 8px 10px;
+      font-size: 14px; font-family: inherit; background: #fff;
     }
     .pw-row { display: flex; gap: 6px; }
     .check-row { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; margin: 6px 0; }
+
+    /* Bottom Day Type Selector Buttons */
+    .day-type-bar {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: #f1f5f3; border: 1px solid var(--line); border-radius: 10px; padding: 4px;
+    }
+    .type-btn {
+      border: 1px solid transparent; background: transparent; color: var(--muted);
+      border-radius: 8px; padding: 7px 6px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .type-btn.active.holiday { background: #fde68a; color: #78350f; border-color: #f59e0b; }
+    .type-btn.active.obs { background: #e5e7eb; color: #1f2937; border-color: #9ca3af; }
+    .type-btn.active.none { background: #fff; color: var(--brand-dark); border-color: var(--line); }
+
     .err { color: #b91c1c; font-size: 12px; margin-top: 4px; min-height: 16px; }
     .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
-
-    .footer-note {
-      text-align: center;
-      font-size: 11.5px;
-      color: #465750;
-      margin-top: 16px;
-    }
+    .footer-note { text-align: center; font-size: 11.5px; color: #465750; margin-top: 16px; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <!-- Header -->
     <div class="header" id="headerBox">
       <button id="adminToggle" class="admin-toggle">แก้ไข</button>
       <div class="header-top">
@@ -499,25 +264,22 @@
         <div class="header-info">
           <div class="clinic-tag">รพ.สต.บ้านโนนม่วง</div>
           <h1>พญ.ธัญญารัตน์ ทวีแสงสุขสกุล</h1>
-          <div class="sub">(หมอหลิน) • ตารางแพทย์ </div>
+          <div class="sub">(หมอหลิน) • ตารางออกตรวจ </div>
         </div>
       </div>
     </div>
 
-    <!-- Staff / Scope Notice -->
     <div class="notice">
       <strong>แจ้งเพื่อทราบ:</strong> ตอบข้อซักถามแนวทางการรักษาพยาบาลเบื้องต้นโดยเจ้าหน้าที่ประจำหน่วยบริการภายใต้การดูแลของแพทย์
     </div>
 
-    <!-- Sync Status Bar -->
     <div class="sync-bar">
       <span id="syncStatus">กำลังตรวจสอบข้อมูลกลาง...</span>
       <button class="btn-sm" id="btnSyncNow">รีเฟรชข้อมูล</button>
     </div>
 
-    <!-- Admin Control Bar -->
     <div id="adminBar" class="admin-bar">
-      <div><strong>โหมดผู้จัดทำ</strong> — แก้ไขวันลาในหน้าเว็บแล้วส่งไปอัปเดต Google Sheets อัตโนมัติ </div>
+      <div><strong>โหมดผู้จัดทำ</strong> — แก้ไขวันลา/ประเภทวันในหน้าเว็บแล้วส่งไปอัปเดต Google Sheets อัตโนมัติ</div>
       <div class="admin-actions">
         <button class="btn-sm" id="btnExport">ส่งออก JSON</button>
         <button class="btn-sm" id="btnImport">นำเข้า JSON</button>
@@ -526,20 +288,20 @@
       </div>
     </div>
 
-    <!-- Month Navigation -->
     <div class="month-bar">
-      <button class="nav-btn" id="prevMonth" aria-label="เดือนก่อนหน้า">‹</button>
+      <div class="month-nav">
+        <button class="nav-btn" id="prevMonth" aria-label="เดือนก่อนหน้า">‹</button>
+        <button class="today-btn" id="goToday" type="button">วันนี้</button>
+      </div>
       <div class="month-title" id="monthTitle">-</div>
       <button class="nav-btn" id="nextMonth" aria-label="เดือนถัดไป">›</button>
     </div>
 
-    <!-- View Tabs -->
     <div class="view-tabs">
       <button class="tab-btn active" id="tabCal">ปฏิทิน</button>
       <button class="tab-btn" id="tabList">รายการรายวัน</button>
     </div>
 
-    <!-- Legend -->
     <div class="legend">
       <span class="legend-item"><span class="swatch cream"></span>จันทร์–ศุกร์</span>
       <span class="legend-item"><span class="swatch gray"></span>เสาร์–อาทิตย์</span>
@@ -550,7 +312,6 @@
       <span class="legend-item"><strong style="color:#b91c1c">*</strong> วันหยุดราชการ </span>
     </div>
 
-    <!-- Calendar View -->
     <div id="calView">
       <div class="cal-card">
         <div class="weekdays">
@@ -562,9 +323,7 @@
       <div class="detail-card" id="detailCard"></div>
     </div>
 
-    <!-- List View -->
     <div id="listView" style="display:none"></div>
-
     <div class="footer-note">ซิงก์ข้อมูลจาก Google Sheets &amp; Google Calendar • สำรองข้อมูลในเครื่องอัตโนมัติ (localStorage)</div>
   </div>
 
@@ -595,9 +354,19 @@
         <input type="checkbox" id="edLeave" />
         <span>หมอลา</span>
       </label>
+
       <div class="field">
-        <label for="edHoliday">วันหยุดนักขัตฤกษ์ / วันหยุดพิเศษ (ใส่ชื่อเต็ม)</label>
-        <input type="text" id="edHoliday" placeholder="เว้นว่างหากไม่ใช่วันหยุดนักขัตฤกษ์" />
+        <label>กำหนดประเภทวัน (ทับปฏิทินอัตโนมัติ)</label>
+        <div class="day-type-bar" role="group" aria-label="ประเภทวัน">
+          <button type="button" class="type-btn holiday" id="btnTypeHoliday">วันหยุดนักขัต</button>
+          <button type="button" class="type-btn obs" id="btnTypeObs">วันสำคัญ</button>
+          <button type="button" class="type-btn none" id="btnTypeNone">วันปกติ</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="edHoliday">ชื่อวันหยุดนักขัตฤกษ์ / วันสำคัญ</label>
+        <input type="text" id="edHoliday" placeholder="เช่น วันขึ้นปีใหม่ หรือ วันครู" />
       </div>
       <div class="field">
         <label for="edClinic">เวลาออกตรวจ รพ.สต.บ้านโนนม่วง (เว้นว่างได้)</label>
@@ -642,53 +411,29 @@
   </div>
 
   <script>
-    // === ค่าตั้งต้นหลัก ===
     const REMOTE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSrqY-52qJhtfvuZ0fg9Pv0oxbXxCoBcPKaiSjvMemU2RxllRW1vsWAXCaTaI8-i74LFJxCyzn_ZsNa/pub?gid=0&single=true&output=csv";
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwj-0ufECjW-Xre-LoVdVeAKmDEeC2k5-5X-gz5YsSpsy-nVGBeext9yKtyFhUk9FgCnQ/exec"; // วางลิงก์ Web App ที่ลงท้ายด้วย /exec
-    const SHEET_WRITE_TOKEN = "nonmuangdoctorschedulelineoa04267"; // ใส่รหัสลับเดียวกับ SECRET_TOKEN ใน Apps Script
+    const SHEET_WRITE_TOKEN = "nonmuangdoctorschedulelineoa04267";
     const DEFAULT_REMOTE_PHOTO = "./mholin.png";
     const DEFAULT_REMOTE_HEADER_BG = "./ปก.png";
 
     const PASSCODE = "000426700";
-    const STORAGE_KEY = "nonmuang_doctor_schedule_v8";
+    const STORAGE_KEY = "nonmuang_doctor_schedule_v9";
     const LAST_EDITOR_KEY = "nonmuang_last_editor_v1";
     const HOLIDAY_CACHE_KEY = "nonmuang_gcal_holidays_v1";
     const ALLOWED_EDITORS = [
-      "ธนวรรษน์",
-      "สมพิศ",
-      "วารุณี",
-      "ฉัตรวิไล",
-      "สุวรรณา",
-      "ปารมี",
-      "รัชติญา",
-      "รัดชฎา",
-      "อรยา",
-      "อนุวัต",
-      "ธัธช์ธีกวินท์วัชร"
+      "ธนวรรษน์","สมพิศ","วารุณี","ฉัตรวิไล","สุวรรณา","ปารมี",
+      "รัชติญา","รัดชฎา","อรยา","อนุวัต","ธัธช์ธีกวินท์วัชร"
     ];
     const TH_MONTHS = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
     const TH_DAYS = ["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"];
 
     const DEFAULT_HOLIDAYS = {
-      "2026-12-05": "วันพ่อฯ",
-      "2026-12-07": "ชดเชยฯ",
-      "2026-12-10": "วันรัฐธรรมนูญ",
-      "2026-12-31": "วันสิ้นปี",
-      "2027-01-01": "วันปีใหม่",
-      "2027-04-06": "วันจักรี",
-      "2027-04-13": "สงกรานต์",
-      "2027-04-14": "สงกรานต์",
-      "2027-04-15": "สงกรานต์",
-      "2027-05-01": "แรงงาน",
-      "2027-05-04": "ฉัตรมงคล",
-      "2027-06-03": "เฉลิมฯ ราชินี",
-      "2027-07-28": "เฉลิมฯ ร.10",
-      "2027-08-12": "วันแม่ฯ",
-      "2027-10-13": "นวมินทรมหาราช",
-      "2027-10-23": "ปิยมหาราช",
-      "2027-12-05": "วันพ่อฯ",
-      "2027-12-10": "วันรัฐธรรมนูญ",
-      "2027-12-31": "วันสิ้นปี"
+      "2026-12-05": "วันพ่อฯ", "2026-12-07": "ชดเชยฯ", "2026-12-10": "วันรัฐธรรมนูญ", "2026-12-31": "วันสิ้นปี",
+      "2027-01-01": "วันปีใหม่", "2027-04-06": "วันจักรี", "2027-04-13": "สงกรานต์", "2027-04-14": "สงกรานต์",
+      "2027-04-15": "สงกรานต์", "2027-05-01": "แรงงาน", "2027-05-04": "ฉัตรมงคล", "2027-06-03": "เฉลิมฯ ราชินี",
+      "2027-07-28": "เฉลิมฯ ร.10", "2027-08-12": "วันแม่ฯ", "2027-10-13": "นวมินทรมหาราช", "2027-10-23": "ปิยมหาราช",
+      "2027-12-05": "วันพ่อฯ", "2027-12-10": "วันรัฐธรรมนูญ", "2027-12-31": "วันสิ้นปี"
     };
 
     const DEFAULT_SVG = `<svg viewBox="0 0 80 80" width="72" height="72" xmlns="http://www.w3.org/2000/svg">
@@ -699,9 +444,7 @@
       <path d="M22 70c2-11 9-17 18-17s16 6 18 17" fill="#0f4c3a"/>
     </svg>`;
 
-    function isDiacritic(ch) {
-      return /[\u0300-\u036f\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/.test(ch);
-    }
+    function isDiacritic(ch) { return /[\u0300-\u036f\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/.test(ch); }
     function formatHolidayShort(label, maxBaseChars = 6) {
       const clean = String(label || "").trim();
       if (!clean) return "";
@@ -754,7 +497,6 @@
         const cols = parseCsvLine(lines[i]);
         const date = iDate >= 0 ? (cols[iDate] || "").trim() : "";
         if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
-
         const entry = {
           leave: /^(ใช่|true|1|yes|ลา|หมอลา)$/i.test(iLeave >= 0 ? (cols[iLeave] || "").trim() : ""),
           holiday: iHoliday >= 0 ? (cols[iHoliday] || "").trim() : "",
@@ -780,14 +522,12 @@
     let curYear = now.getFullYear(), curMonth = now.getMonth();
     let selectedKey = formatKey(curYear, curMonth, now.getDate());
     let currentTab = "cal", editingKey = null;
+    let modalDayType = "none"; // "holiday" | "obs" | "none"
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const p = JSON.parse(raw);
-          return { overrides: p.overrides || {} };
-        }
+        if (raw) return { overrides: (JSON.parse(raw).overrides) || {} };
       } catch (e) {}
       return { overrides: {} };
     }
@@ -809,20 +549,46 @@
     function getDayData(y, m, d) {
       const key = formatKey(y, m, d);
       const dow = new Date(y, m, d).getDay();
-      const baseHoliday = remoteHolidays[key] || DEFAULT_HOLIDAYS[key] || "";
-      const base = {
+      const calHoliday = remoteHolidays[key] || DEFAULT_HOLIDAYS[key] || "";
+      const calObs = remoteObservances[key] || "";
+      const csvOv = { ...(remoteOverrides[key] || {}) };
+      if (!csvOv.holiday) delete csvOv.holiday;
+      const localOv = state.overrides[key] || {};
+
+      let holiday = calHoliday;
+      let observance = calObs;
+
+      if (localOv.dayType === "holiday") {
+        holiday = localOv.holiday || calHoliday || "วันหยุดนักขัตฤกษ์";
+        observance = "";
+      } else if (localOv.dayType === "obs") {
+        observance = localOv.observance || localOv.holiday || calObs || calHoliday || "วันสำคัญ";
+        holiday = "";
+      } else if (localOv.dayType === "none") {
+        holiday = "";
+        observance = "";
+      } else {
+        if (csvOv.holiday) holiday = csvOv.holiday;
+      }
+
+      const merged = {
         leave: false,
-        holiday: baseHoliday,
-        observance: remoteObservances[key] || "",
-        clinic: (dow === 2 && !baseHoliday) ? "08.30 - 12.00 น." : "",
+        holiday,
+        observance,
+        clinic: (dow === 2 && !holiday) ? "08.30 - 12.00 น." : "",
         consult1: "08.30 - 16.30 น.(ในเวลาราชการ)",
         consult2: "16.30 - 24.00 น.(นอกเวลาราชการ)",
-        note: ""
+        note: "",
+        ...csvOv,
+        ...localOv,
+        holiday,
+        observance
       };
-      const cleanRemote = { ...(remoteOverrides[key] || {}) };
-if (!cleanRemote.holiday) delete cleanRemote.holiday;
-const merged = { ...base, ...cleanRemote, ...(state.overrides[key] || {}) };
+
       if (merged.holiday && dow === 2) merged.clinic = "";
+      if (!merged.holiday && dow === 2 && !merged.leave && !merged.clinic && localOv.dayType === "obs") {
+        merged.clinic = "08.30 - 12.00 น.";
+      }
       return merged;
     }
 
@@ -834,7 +600,7 @@ const merged = { ...base, ...cleanRemote, ...(state.overrides[key] || {}) };
     async function syncFromSheet() {
       const statusEl = document.getElementById("syncStatus");
       if (!REMOTE_CSV_URL) {
-        statusEl.textContent = "โหมดข้อมูลในเครื่อง (ยังไม่ได้ใส่ REMOTE_CSV_URL)";
+        statusEl.textContent = "โหมดข้อมูลในเครื่อง";
         renderAll();
         return;
       }
@@ -863,9 +629,7 @@ const merged = { ...base, ...cleanRemote, ...(state.overrides[key] || {}) };
         remoteHolidays = data.holidays || {};
         remoteObservances = data.observances || {};
         localStorage.setItem(HOLIDAY_CACHE_KEY, JSON.stringify({
-          holidays: remoteHolidays,
-          observances: remoteObservances,
-          savedAt: Date.now()
+          holidays: remoteHolidays, observances: remoteObservances, savedAt: Date.now()
         }));
         renderAll();
       } catch (e) {}
@@ -884,26 +648,16 @@ const merged = { ...base, ...cleanRemote, ...(state.overrides[key] || {}) };
 
     function renderHeader() {
       const avatar = document.getElementById("doctorAvatar");
-      if (DEFAULT_REMOTE_PHOTO) {
-        avatar.innerHTML = `<img src="${DEFAULT_REMOTE_PHOTO}" alt="รูป พญ.ธัญญารัตน์" onerror="this.parentElement.innerHTML='${DEFAULT_SVG.replace(/"/g, '&quot;').replace(/\n/g, '')}'" />`;
-      } else {
-        avatar.innerHTML = DEFAULT_SVG;
-      }
+      avatar.innerHTML = DEFAULT_REMOTE_PHOTO
+        ? `<img src="${DEFAULT_REMOTE_PHOTO}" alt="รูป พญ.ธัญญารัตน์" onerror="this.parentElement.innerHTML='${DEFAULT_SVG.replace(/"/g, '&quot;').replace(/\n/g, '')}'" />`
+        : DEFAULT_SVG;
+
       const headerBox = document.getElementById("headerBox");
       if (DEFAULT_REMOTE_HEADER_BG) {
-        const testImg = new Image();
-        testImg.onload = () => {
-          headerBox.style.backgroundImage = `url("${DEFAULT_REMOTE_HEADER_BG}")`;
-          headerBox.classList.add("has-bg");
-        };
-        testImg.onerror = () => {
-          headerBox.style.backgroundImage = "";
-          headerBox.classList.remove("has-bg");
-        };
-        testImg.src = DEFAULT_REMOTE_HEADER_BG;
-      } else {
-        headerBox.style.backgroundImage = "";
-        headerBox.classList.remove("has-bg");
+        const img = new Image();
+        img.onload = () => { headerBox.style.backgroundImage = `url("${DEFAULT_REMOTE_HEADER_BG}")`; headerBox.classList.add("has-bg"); };
+        img.onerror = () => { headerBox.style.backgroundImage = ""; headerBox.classList.remove("has-bg"); };
+        img.src = DEFAULT_REMOTE_HEADER_BG;
       }
     }
 
@@ -923,7 +677,8 @@ const merged = { ...base, ...cleanRemote, ...(state.overrides[key] || {}) };
       const grid = document.getElementById("daysGrid");
       const firstDay = new Date(curYear, curMonth, 1).getDay();
       const daysInMonth = new Date(curYear, curMonth + 1, 0).getDate();
-      const todayKey = formatKey(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
+      const t = new Date();
+      const todayKey = formatKey(t.getFullYear(), t.getMonth(), t.getDate());
       const monthSummary = [];
       let html = "";
       for (let i = 0; i < firstDay; i++) html += `<div class="day-cell empty"></div>`;
@@ -937,9 +692,7 @@ const merged = { ...base, ...cleanRemote, ...(state.overrides[key] || {}) };
           cls.push("is-holiday");
           monthSummary.push(`* วันที่ ${d}: ${info.holiday}${dow === 2 ? " (งดออกตรวจ)" : ""}`);
         }
-        if (info.observance) {
-          monthSummary.push(`• วันที่ ${d} (วันสำคัญ): ${info.observance}`);
-        }
+        if (info.observance) monthSummary.push(`• วันที่ ${d} (วันสำคัญ): ${info.observance}`);
         if (key === todayKey) cls.push("today");
         if (key === selectedKey) cls.push("selected");
         if (info.leave) cls.push("is-leave");
@@ -957,23 +710,13 @@ const merged = { ...base, ...cleanRemote, ...(state.overrides[key] || {}) };
           if (info.observance) dots.push(`<span class="dot obs"></span>`);
           bottom = `<div class="dots">${dots.join("")}</div>`;
         }
-        html += `<div class="${cls.join(" ")}" data-key="${key}">
-          ${star}
-          <span class="day-num">${d}</span>
-          ${hShort || oShort}
-          ${bottom}
-        </div>`;
+        html += `<div class="${cls.join(" ")}" data-key="${key}">${star}<span class="day-num">${d}</span>${hShort || oShort}${bottom}</div>`;
       }
       grid.innerHTML = html;
 
       const holEl = document.getElementById("holidaySummary");
-      if (monthSummary.length) {
-        holEl.style.display = "block";
-        holEl.innerHTML = monthSummary.map(h => `<div>${h}</div>`).join("");
-      } else {
-        holEl.style.display = "none";
-        holEl.innerHTML = "";
-      }
+      holEl.style.display = monthSummary.length ? "block" : "none";
+      holEl.innerHTML = monthSummary.map(h => `<div>${h}</div>`).join("");
 
       grid.querySelectorAll(".day-cell[data-key]").forEach(el => {
         el.onclick = () => {
@@ -1028,19 +771,13 @@ const merged = { ...base, ...cleanRemote, ...(state.overrides[key] || {}) };
         const dow = new Date(curYear, curMonth, d).getDay();
         const isWeekend = (dow === 0 || dow === 6);
         const info = getDayData(curYear, curMonth, d);
-        const badge = info.leave
-          ? `<span class="badge leave">หมอลา</span>`
-          : info.clinic
-            ? `<span class="badge clinic">ออกตรวจและให้คำปรึกษา</span>`
-            : `<span class="badge consult">รับให้คำปรึกษา</span>`;
+        const badge = info.leave ? `<span class="badge leave">หมอลา</span>` : info.clinic ? `<span class="badge clinic">ออกตรวจและให้คำปรึกษา</span>` : `<span class="badge consult">รับให้คำปรึกษา</span>`;
         const holText = info.holiday ? ` <strong style="color:${info.leave ? "#fef08a" : "#b91c1c"}">* ${info.holiday}</strong>` : "";
         const obsText = info.observance ? ` <span class="badge obs">${info.observance}</span>` : "";
-        const desc = info.leave
-          ? "หมอลา"
-          : [
-              info.clinic ? `ออกตรวจ ${info.clinic}` : (dow === 2 && info.holiday ? "วันหยุดราชการ (ไม่ออกตรวจ)" : ""),
-              (info.consult1 || info.consult2) ? `ให้คำปรึกษา ${[info.consult1, info.consult2].filter(Boolean).join(" / ")}` : ""
-            ].filter(Boolean).join(" • ");
+        const desc = info.leave ? "หมอลา" : [
+          info.clinic ? `ออกตรวจ ${info.clinic}` : (dow === 2 && info.holiday ? "วันหยุดราชการ (ไม่ออกตรวจ)" : ""),
+          (info.consult1 || info.consult2) ? `ให้คำปรึกษา ${[info.consult1, info.consult2].filter(Boolean).join(" / ")}` : ""
+        ].filter(Boolean).join(" • ");
         const itemCls = ["list-item", isWeekend ? "weekend" : "weekday"];
         if (info.holiday) itemCls.push("is-holiday");
         if (info.leave) itemCls.push("is-leave");
@@ -1060,13 +797,37 @@ const merged = { ...base, ...cleanRemote, ...(state.overrides[key] || {}) };
       });
     }
 
+    function setModalDayType(type) {
+      modalDayType = type;
+      document.getElementById("btnTypeHoliday").classList.toggle("active", type === "holiday");
+      document.getElementById("btnTypeObs").classList.toggle("active", type === "obs");
+      document.getElementById("btnTypeNone").classList.toggle("active", type === "none");
+      if (type === "none") document.getElementById("edHoliday").value = "";
+    }
+
     function openEditModal(key) {
       editingKey = key;
       const [y, m, d] = key.split("-").map(Number);
       const info = getDayData(y, m - 1, d);
+      const localOv = state.overrides[key] || {};
+
       document.getElementById("editTitle").textContent = `แก้ไข ${thaiDateLabel(key)}`;
       document.getElementById("edLeave").checked = !!info.leave;
-      document.getElementById("edHoliday").value = info.holiday || "";
+
+      if (localOv.dayType) {
+        setModalDayType(localOv.dayType);
+        document.getElementById("edHoliday").value = localOv.dayType === "obs" ? (localOv.observance || info.observance || "") : (info.holiday || "");
+      } else if (info.holiday) {
+        setModalDayType("holiday");
+        document.getElementById("edHoliday").value = info.holiday;
+      } else if (info.observance) {
+        setModalDayType("obs");
+        document.getElementById("edHoliday").value = info.observance;
+      } else {
+        setModalDayType("none");
+        document.getElementById("edHoliday").value = "";
+      }
+
       document.getElementById("edClinic").value = info.clinic || "";
       document.getElementById("edConsult1").value = info.consult1 || "";
       document.getElementById("edConsult2").value = info.consult2 || "";
@@ -1076,7 +837,6 @@ const merged = { ...base, ...cleanRemote, ...(state.overrides[key] || {}) };
       const lastEditor = localStorage.getItem(LAST_EDITOR_KEY) || "";
       edBy.value = ALLOWED_EDITORS.includes(lastEditor) ? lastEditor : "";
       document.getElementById("edByErr").textContent = "";
-
       document.getElementById("editModal").classList.add("show");
     }
 
@@ -1094,6 +854,11 @@ const merged = { ...base, ...cleanRemote, ...(state.overrides[key] || {}) };
       return editorName;
     }
 
+    // Bottom day-type buttons
+    document.getElementById("btnTypeHoliday").onclick = () => setModalDayType("holiday");
+    document.getElementById("btnTypeObs").onclick = () => setModalDayType("obs");
+    document.getElementById("btnTypeNone").onclick = () => setModalDayType("none");
+
     // Navigation & Sync
     document.getElementById("btnSyncNow").onclick = async () => {
       await Promise.all([syncFromSheet(), syncHolidaysFromCalendar()]);
@@ -1103,6 +868,16 @@ const merged = { ...base, ...cleanRemote, ...(state.overrides[key] || {}) };
       selectedKey = formatKey(curYear, curMonth, 1);
       renderAll();
     };
+    document.getElementById("goToday").onclick = () => {
+      const t = new Date();
+      curYear = t.getFullYear();
+      curMonth = t.getMonth();
+      selectedKey = formatKey(curYear, curMonth, t.getDate());
+      currentTab = "cal";
+      renderAll();
+      const todayEl = document.querySelector(`.day-cell[data-key="${selectedKey}"]`);
+      if (todayEl) todayEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
     document.getElementById("nextMonth").onclick = () => {
       curMonth++; if (curMonth > 11) { curMonth = 0; curYear++; }
       selectedKey = formatKey(curYear, curMonth, 1);
@@ -1111,12 +886,11 @@ const merged = { ...base, ...cleanRemote, ...(state.overrides[key] || {}) };
     document.getElementById("tabCal").onclick = () => { currentTab = "cal"; renderAll(); };
     document.getElementById("tabList").onclick = () => { currentTab = "list"; renderAll(); };
 
-    // Admin toggle & passcode
+    // Passcode
     const adminToggle = document.getElementById("adminToggle");
     const pwModal = document.getElementById("pwModal");
     const pwInput = document.getElementById("pwInput");
     const pwErr = document.getElementById("pwErr");
-
     adminToggle.onclick = () => {
       if (isAdmin) {
         isAdmin = false;
@@ -1124,9 +898,7 @@ const merged = { ...base, ...cleanRemote, ...(state.overrides[key] || {}) };
         adminToggle.classList.remove("active");
         document.getElementById("adminBar").classList.remove("show");
       } else {
-        pwInput.value = "";
-        pwErr.textContent = "";
-        pwModal.classList.add("show");
+        pwInput.value = ""; pwErr.textContent = ""; pwModal.classList.add("show");
         setTimeout(() => pwInput.focus(), 80);
       }
     };
@@ -1138,10 +910,8 @@ const merged = { ...base, ...cleanRemote, ...(state.overrides[key] || {}) };
     document.getElementById("pwCancel").onclick = () => pwModal.classList.remove("show");
     document.getElementById("pwSubmit").onclick = () => {
       if (pwInput.value === PASSCODE) {
-        isAdmin = true;
-        pwModal.classList.remove("show");
-        adminToggle.textContent = "กำลังแก้ไข";
-        adminToggle.classList.add("active");
+        isAdmin = true; pwModal.classList.remove("show");
+        adminToggle.textContent = "กำลังแก้ไข"; adminToggle.classList.add("active");
         document.getElementById("adminBar").classList.add("show");
       } else {
         pwErr.textContent = "รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่";
@@ -1151,14 +921,11 @@ const merged = { ...base, ...cleanRemote, ...(state.overrides[key] || {}) };
     document.getElementById("btnLock").onclick = () => adminToggle.click();
 
     // Edit Modal actions
-    document.getElementById("edBy").addEventListener("change", () => {
-      document.getElementById("edByErr").textContent = "";
-    });
+    document.getElementById("edBy").addEventListener("change", () => { document.getElementById("edByErr").textContent = ""; });
     document.getElementById("edCancel").onclick = () => document.getElementById("editModal").classList.remove("show");
     document.getElementById("edReset").onclick = async () => {
       const editorName = getValidatedEditor();
       if (!editorName) return;
-
       const key = editingKey;
       delete state.overrides[key];
       delete remoteOverrides[key];
@@ -1166,28 +933,34 @@ const merged = { ...base, ...cleanRemote, ...(state.overrides[key] || {}) };
       document.getElementById("editModal").classList.remove("show");
       renderAll();
       if (!APPS_SCRIPT_URL) return;
-      const statusEl = document.getElementById("syncStatus");
-      statusEl.textContent = "กำลังลบรายการใน Google Sheets...";
       try {
         await pushToSheet({ action: "delete", date: key, editedBy: editorName });
-        statusEl.textContent = "ส่งคำขอลบไป Google Sheets แล้ว (รอแคช CSV)";
         setTimeout(syncFromSheet, 2500);
-      } catch (err) {
-        statusEl.textContent = "คืนค่าในเครื่องแล้ว แต่ส่งลบไป Google Sheets ไม่สำเร็จ";
-      }
+      } catch (err) {}
     };
     document.getElementById("edSave").onclick = async () => {
       const editorName = getValidatedEditor();
       if (!editorName) return;
-
       const key = editingKey;
-      const holidayVal = document.getElementById("edHoliday").value.trim();
+      const label = document.getElementById("edHoliday").value.trim();
       const [ey, em, ed] = key.split("-").map(Number);
-      const isTueHoliday = holidayVal && new Date(ey, em - 1, ed).getDay() === 2;
+      const dow = new Date(ey, em - 1, ed).getDay();
+
+      const isHoliday = modalDayType === "holiday";
+      const isObs = modalDayType === "obs";
+      const holidayVal = isHoliday ? (label || "วันหยุดนักขัตฤกษ์") : "";
+      const observanceVal = isObs ? (label || "วันสำคัญ") : "";
+
+      let clinicVal = document.getElementById("edClinic").value.trim();
+      if (isHoliday && dow === 2) clinicVal = "";
+      if (isObs && dow === 2 && !clinicVal) clinicVal = "08.30 - 12.00 น.";
+
       const entry = {
         leave: document.getElementById("edLeave").checked,
+        dayType: modalDayType,
         holiday: holidayVal,
-        clinic: isTueHoliday ? "" : document.getElementById("edClinic").value.trim(),
+        observance: observanceVal,
+        clinic: clinicVal,
         consult1: document.getElementById("edConsult1").value.trim(),
         consult2: document.getElementById("edConsult2").value.trim(),
         note: document.getElementById("edNote").value.trim()
@@ -1198,22 +971,13 @@ const merged = { ...base, ...cleanRemote, ...(state.overrides[key] || {}) };
       renderAll();
 
       if (!APPS_SCRIPT_URL) return;
-      const statusEl = document.getElementById("syncStatus");
-      statusEl.textContent = "กำลังบันทึกลง Google Sheets...";
       try {
         await pushToSheet({ action: "upsert", date: key, editedBy: editorName, ...entry });
-        statusEl.textContent = "บันทึกลง Google Sheets แล้ว (กำลังรออัปเดต CSV)";
-        setTimeout(async () => {
-          delete state.overrides[key];
-          saveState();
-          await syncFromSheet();
-        }, 2500);
-      } catch (err) {
-        statusEl.textContent = "บันทึกในเครื่องแล้ว แต่ส่งไป Google Sheets ไม่สำเร็จ";
-      }
+        setTimeout(syncFromSheet, 2500);
+      } catch (err) {}
     };
 
-    // Export / Import JSON
+    // Export / Import
     document.getElementById("btnExport").onclick = () => {
       const blob = new Blob([JSON.stringify({ overrides: state.overrides || {} }, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
@@ -1235,9 +999,7 @@ const merged = { ...base, ...cleanRemote, ...(state.overrides[key] || {}) };
             renderAll();
             alert("นำเข้าข้อมูลเรียบร้อยแล้ว");
           }
-        } catch (err) {
-          alert("ไฟล์ JSON ไม่ถูกต้อง");
-        }
+        } catch (err) { alert("ไฟล์ JSON ไม่ถูกต้อง"); }
       };
       reader.readAsText(file);
     };
