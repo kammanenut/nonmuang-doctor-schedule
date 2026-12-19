@@ -449,6 +449,7 @@
     .field label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; color: var(--ink); }
     .field input[type="text"],
     .field input[type="password"],
+    .field select,
     .field textarea {
       width: 100%;
       border: 1px solid #cbd5e1;
@@ -456,6 +457,7 @@
       padding: 8px 10px;
       font-size: 14px;
       font-family: inherit;
+      background: #fff;
     }
     .pw-row { display: flex; gap: 6px; }
     .check-row { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; margin: 6px 0; }
@@ -480,7 +482,7 @@
         <div class="header-info">
           <div class="clinic-tag">รพ.สต.บ้านโนนม่วง</div>
           <h1>พญ.ธัญญารัตน์ ทวีแสงสุขสกุล</h1>
-          <div class="sub">(หมอหลิน) • ตารางแพทย์ </div>
+          <div class="sub">(หมอหลิน) • ตารางออกตรวจ &amp; วันลา</div>
         </div>
       </div>
     </div>
@@ -527,7 +529,7 @@
       <span class="legend-item"><span class="dot clinic"></span>ออกตรวจ</span>
       <span class="legend-item"><span class="dot consult"></span>รับให้คำปรึกษา</span>
       <span class="legend-item"><span class="dot leave"></span>หมอลา</span>
-      <span class="legend-item"><strong style="color:#b91c1c">*</strong> วันหยุดราชการ </span>
+      <span class="legend-item"><strong style="color:#b91c1c">*</strong> วันหยุดราชการ (เข้มขึ้น 12%, อังคารไม่ออกตรวจ)</span>
     </div>
 
     <!-- Calendar View -->
@@ -595,6 +597,24 @@
         <label for="edNote">หมายเหตุเพิ่มเติม</label>
         <textarea id="edNote" rows="2" placeholder="เช่น ติดประชุม / ชดเชย"></textarea>
       </div>
+      <div class="field">
+        <label for="edBy">ผู้แก้ไข (บังคับเลือกเพื่อบันทึกประวัติ)</label>
+        <select id="edBy" required>
+          <option value="">-- เลือกผู้แก้ไข --</option>
+          <option value="ธนวรรษน์">ธนวรรษน์</option>
+          <option value="สมพิศ">สมพิศ</option>
+          <option value="วารุณี">วารุณี</option>
+          <option value="ฉัตรวิไล">ฉัตรวิไล</option>
+          <option value="สุวรรณา">สุวรรณา</option>
+          <option value="ปารมี">ปารมี</option>
+          <option value="รัชติญา">รัชติญา</option>
+          <option value="รัดชฎา">รัดชฎา</option>
+          <option value="อรยา">อรยา</option>
+          <option value="อนุวัต">อนุวัต</option>
+          <option value="ธัธช์ธีกวินท์วัชร">ธัธช์ธีกวินท์วัชร</option>
+        </select>
+        <div class="err" id="edByErr"></div>
+      </div>
       <div class="modal-foot">
         <button class="btn-sm danger" id="edReset">คืนค่าเริ่มต้น</button>
         <button class="btn-sm" id="edCancel">ยกเลิก</button>
@@ -613,6 +633,20 @@
 
     const PASSCODE = "000426700";
     const STORAGE_KEY = "nonmuang_doctor_schedule_v8";
+    const LAST_EDITOR_KEY = "nonmuang_last_editor_v1";
+    const ALLOWED_EDITORS = [
+      "ธนวรรษน์",
+      "สมพิศ",
+      "วารุณี",
+      "ฉัตรวิไล",
+      "สุวรรณา",
+      "ปารมี",
+      "รัชติญา",
+      "รัดชฎา",
+      "อรยา",
+      "อนุวัต",
+      "ธัธช์ธีกวินท์วัชร"
+    ];
     const TH_MONTHS = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
     const TH_DAYS = ["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"];
 
@@ -974,7 +1008,27 @@
       document.getElementById("edConsult1").value = info.consult1 || "";
       document.getElementById("edConsult2").value = info.consult2 || "";
       document.getElementById("edNote").value = info.note || "";
+
+      const edBy = document.getElementById("edBy");
+      const lastEditor = localStorage.getItem(LAST_EDITOR_KEY) || "";
+      edBy.value = ALLOWED_EDITORS.includes(lastEditor) ? lastEditor : "";
+      document.getElementById("edByErr").textContent = "";
+
       document.getElementById("editModal").classList.add("show");
+    }
+
+    function getValidatedEditor() {
+      const edBy = document.getElementById("edBy");
+      const errEl = document.getElementById("edByErr");
+      const editorName = edBy.value.trim();
+      if (!ALLOWED_EDITORS.includes(editorName)) {
+        errEl.textContent = "กรุณาเลือกชื่อผู้แก้ไขจากรายชื่อก่อนดำเนินการ";
+        edBy.focus();
+        return "";
+      }
+      errEl.textContent = "";
+      localStorage.setItem(LAST_EDITOR_KEY, editorName);
+      return editorName;
     }
 
     // Navigation & Sync
@@ -1032,8 +1086,14 @@
     document.getElementById("btnLock").onclick = () => adminToggle.click();
 
     // Edit Modal actions
+    document.getElementById("edBy").addEventListener("change", () => {
+      document.getElementById("edByErr").textContent = "";
+    });
     document.getElementById("edCancel").onclick = () => document.getElementById("editModal").classList.remove("show");
     document.getElementById("edReset").onclick = async () => {
+      const editorName = getValidatedEditor();
+      if (!editorName) return;
+
       const key = editingKey;
       delete state.overrides[key];
       delete remoteOverrides[key];
@@ -1044,7 +1104,7 @@
       const statusEl = document.getElementById("syncStatus");
       statusEl.textContent = "กำลังลบรายการใน Google Sheets...";
       try {
-        await pushToSheet({ action: "delete", date: key });
+        await pushToSheet({ action: "delete", date: key, editedBy: editorName });
         statusEl.textContent = "ส่งคำขอลบไป Google Sheets แล้ว (รอแคช CSV)";
         setTimeout(syncFromSheet, 2500);
       } catch (err) {
@@ -1052,6 +1112,9 @@
       }
     };
     document.getElementById("edSave").onclick = async () => {
+      const editorName = getValidatedEditor();
+      if (!editorName) return;
+
       const key = editingKey;
       const holidayVal = document.getElementById("edHoliday").value.trim();
       const [ey, em, ed] = key.split("-").map(Number);
@@ -1073,7 +1136,7 @@
       const statusEl = document.getElementById("syncStatus");
       statusEl.textContent = "กำลังบันทึกลง Google Sheets...";
       try {
-        await pushToSheet({ action: "upsert", date: key, ...entry });
+        await pushToSheet({ action: "upsert", date: key, editedBy: editorName, ...entry });
         statusEl.textContent = "บันทึกลง Google Sheets แล้ว (กำลังรออัปเดต CSV)";
         setTimeout(async () => {
           delete state.overrides[key];
