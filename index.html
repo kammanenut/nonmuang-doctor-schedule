@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
-  <title>ตารางแพทย์ — รพ.สต.บ้านโนนม่วง</title>
+  <title>ตารางออกตรวจ & วันลาแพทย์ — รพ.สต.บ้านโนนม่วง</title>
   <style>
     :root {
       --bg: #e2e8e5;
@@ -247,6 +247,7 @@
     .dot.clinic { background: var(--clinic); }
     .dot.consult { background: var(--consult); }
     .dot.leave { background: var(--leave-bg); }
+    .dot.obs { background: #6b7280; }
     .swatch { width: 11px; height: 11px; border-radius: 3px; display: inline-block; border: 1px solid #d4cbb0; }
     .swatch.cream { background: var(--cream); border-color: var(--cream-line); }
     .swatch.gray { background: var(--weekend); border-color: var(--weekend-line); }
@@ -316,6 +317,7 @@
     .day-cell.is-leave.today .day-num { background: #fff; color: #b91c1c; }
     .day-cell.is-leave .holiday-star { color: #fef08a; }
     .day-cell.is-leave .holiday-short { color: #fee2e2; }
+    .day-cell.is-leave .obs-short { color: #fde68a; }
     .day-num { font-size: 12.5px; font-weight: 600; line-height: 1.2; }
     .holiday-star {
       position: absolute;
@@ -331,6 +333,17 @@
       line-height: 1.05;
       color: #78350f;
       font-weight: 700;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      padding: 0 2px;
+    }
+    .obs-short {
+      font-size: 8px;
+      line-height: 1.05;
+      color: #4b5563;
+      font-weight: 600;
       max-width: 100%;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -362,13 +375,15 @@
     .detail-head {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 6px;
       border-bottom: 1px solid var(--line);
       padding-bottom: 8px;
       margin-bottom: 10px;
     }
     .detail-date { font-size: 15px; font-weight: 700; color: var(--brand-dark); }
+    .detail-badges { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
     .badge {
       font-size: 11px;
       font-weight: 700;
@@ -381,6 +396,7 @@
     .badge.consult { background: var(--consult-bg); color: var(--consult); }
     .badge.leave { background: var(--leave-bg); color: #fff; }
     .badge.holiday { background: #fde68a; color: #78350f; }
+    .badge.obs { background: #f3f4f6; color: #374151; border: 1px solid #d1d5db; }
     .slot {
       display: flex;
       justify-content: space-between;
@@ -447,6 +463,7 @@
     .modal h3 { margin: 0 0 10px; font-size: 16px; color: var(--brand-dark); }
     .field { margin-bottom: 10px; }
     .field label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; color: var(--ink); }
+    .req-star { color: var(--leave); font-weight: 700; }
     .field input[type="text"],
     .field input[type="password"],
     .field select,
@@ -500,7 +517,7 @@
 
     <!-- Admin Control Bar -->
     <div id="adminBar" class="admin-bar">
-      <div><strong>โหมดผู้จัดทำ</strong> — แก้ไขวันลาในหน้าเว็บแล้วส่งไปอัปเดต Google Sheets อัตโนมัติ </div>
+      <div><strong>โหมดผู้จัดทำ</strong> — แก้ไขวันลาในหน้าเว็บแล้วส่งไปอัปเดต Google Sheets อัตโนมัติ (รูปแพทย์และพื้นหลังเปลี่ยนผ่านไฟล์บน GitHub เท่านั้น)</div>
       <div class="admin-actions">
         <button class="btn-sm" id="btnExport">ส่งออก JSON</button>
         <button class="btn-sm" id="btnImport">นำเข้า JSON</button>
@@ -529,6 +546,7 @@
       <span class="legend-item"><span class="dot clinic"></span>ออกตรวจ</span>
       <span class="legend-item"><span class="dot consult"></span>รับให้คำปรึกษา</span>
       <span class="legend-item"><span class="dot leave"></span>หมอลา</span>
+      <span class="legend-item"><span class="dot obs"></span>วันสำคัญ</span>
       <span class="legend-item"><strong style="color:#b91c1c">*</strong> วันหยุดราชการ </span>
     </div>
 
@@ -547,7 +565,7 @@
     <!-- List View -->
     <div id="listView" style="display:none"></div>
 
-    <div class="footer-note">ซิงก์ข้อมูลจาก Google Sheets • สำรองข้อมูลในเครื่องอัตโนมัติ (localStorage)</div>
+    <div class="footer-note">ซิงก์ข้อมูลจาก Google Sheets &amp; Google Calendar • สำรองข้อมูลในเครื่องอัตโนมัติ (localStorage)</div>
   </div>
 
   <!-- Passcode Modal -->
@@ -598,7 +616,7 @@
         <textarea id="edNote" rows="2" placeholder="เช่น ติดประชุม / ชดเชย"></textarea>
       </div>
       <div class="field">
-        <label for="edBy">ผู้แก้ไข <span style="color:#b91c1c;font-weight:700;">*</span></label>
+        <label for="edBy">ผู้แก้ไข <span class="req-star">*</span></label>
         <select id="edBy" required>
           <option value="">-- เลือกผู้แก้ไข --</option>
           <option value="ธนวรรษน์">ธนวรรษน์</option>
@@ -634,6 +652,7 @@
     const PASSCODE = "000426700";
     const STORAGE_KEY = "nonmuang_doctor_schedule_v8";
     const LAST_EDITOR_KEY = "nonmuang_last_editor_v1";
+    const HOLIDAY_CACHE_KEY = "nonmuang_gcal_holidays_v1";
     const ALLOWED_EDITORS = [
       "ธนวรรษน์",
       "สมพิศ",
@@ -754,6 +773,8 @@
 
     let state = loadState();
     let remoteOverrides = {};
+    let remoteHolidays = {};
+    let remoteObservances = {};
     let isAdmin = false;
     const now = new Date();
     let curYear = now.getFullYear(), curMonth = now.getMonth();
@@ -773,16 +794,26 @@
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({ overrides: state.overrides || {} }));
     }
+    function loadCachedHolidays() {
+      try {
+        const raw = localStorage.getItem(HOLIDAY_CACHE_KEY);
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        remoteHolidays = p.holidays || {};
+        remoteObservances = p.observances || {};
+      } catch (e) {}
+    }
     function pad(n) { return String(n).padStart(2, "0"); }
     function formatKey(y, m, d) { return `${y}-${pad(m + 1)}-${pad(d)}`; }
 
     function getDayData(y, m, d) {
       const key = formatKey(y, m, d);
       const dow = new Date(y, m, d).getDay();
-      const baseHoliday = DEFAULT_HOLIDAYS[key] || "";
+      const baseHoliday = remoteHolidays[key] || DEFAULT_HOLIDAYS[key] || "";
       const base = {
         leave: false,
         holiday: baseHoliday,
+        observance: remoteObservances[key] || "",
         clinic: (dow === 2 && !baseHoliday) ? "08.30 - 12.00 น." : "",
         consult1: "08.30 - 16.30 น.(ในเวลาราชการ)",
         consult2: "16.30 - 24.00 น.(นอกเวลาราชการ)",
@@ -816,6 +847,26 @@
         statusEl.textContent = `ซิงก์ไม่สำเร็จ (${e.message}) — แสดงข้อมูลสำรองในเครื่อง`;
       }
       renderAll();
+    }
+
+    async function syncHolidaysFromCalendar() {
+      loadCachedHolidays();
+      if (!APPS_SCRIPT_URL) return;
+      try {
+        const sep = APPS_SCRIPT_URL.includes("?") ? "&" : "?";
+        const res = await fetch(`${APPS_SCRIPT_URL}${sep}_t=${Date.now()}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || !data.ok) return;
+        remoteHolidays = data.holidays || {};
+        remoteObservances = data.observances || {};
+        localStorage.setItem(HOLIDAY_CACHE_KEY, JSON.stringify({
+          holidays: remoteHolidays,
+          observances: remoteObservances,
+          savedAt: Date.now()
+        }));
+        renderAll();
+      } catch (e) {}
     }
 
     async function pushToSheet(payload) {
@@ -871,7 +922,7 @@
       const firstDay = new Date(curYear, curMonth, 1).getDay();
       const daysInMonth = new Date(curYear, curMonth + 1, 0).getDate();
       const todayKey = formatKey(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
-      const monthHolidays = [];
+      const monthSummary = [];
       let html = "";
       for (let i = 0; i < firstDay; i++) html += `<div class="day-cell empty"></div>`;
       for (let d = 1; d <= daysInMonth; d++) {
@@ -880,13 +931,20 @@
         const isWeekend = (dow === 0 || dow === 6);
         const info = getDayData(curYear, curMonth, d);
         const cls = ["day-cell", isWeekend ? "weekend" : "weekday"];
-        if (info.holiday) { cls.push("is-holiday"); monthHolidays.push(`* วันที่ ${d}: ${info.holiday}${dow === 2 ? " (งดออกตรวจ)" : ""}`); }
+        if (info.holiday) {
+          cls.push("is-holiday");
+          monthSummary.push(`* วันที่ ${d}: ${info.holiday}${dow === 2 ? " (งดออกตรวจ)" : ""}`);
+        }
+        if (info.observance) {
+          monthSummary.push(`• วันที่ ${d} (วันสำคัญ): ${info.observance}`);
+        }
         if (key === todayKey) cls.push("today");
         if (key === selectedKey) cls.push("selected");
         if (info.leave) cls.push("is-leave");
 
         const star = info.holiday ? `<span class="holiday-star">*</span>` : "";
         const hShort = info.holiday ? `<span class="holiday-short">${formatHolidayShort(info.holiday, 6)}</span>` : "";
+        const oShort = (!info.holiday && info.observance) ? `<span class="obs-short">${formatHolidayShort(info.observance, 6)}</span>` : "";
         let bottom = "";
         if (info.leave) {
           bottom = `<span class="leave-tag">ลา</span>`;
@@ -894,21 +952,22 @@
           const dots = [];
           if (info.clinic) dots.push(`<span class="dot clinic"></span>`);
           if (info.consult1 || info.consult2) dots.push(`<span class="dot consult"></span>`);
+          if (info.observance) dots.push(`<span class="dot obs"></span>`);
           bottom = `<div class="dots">${dots.join("")}</div>`;
         }
         html += `<div class="${cls.join(" ")}" data-key="${key}">
           ${star}
           <span class="day-num">${d}</span>
-          ${hShort}
+          ${hShort || oShort}
           ${bottom}
         </div>`;
       }
       grid.innerHTML = html;
 
       const holEl = document.getElementById("holidaySummary");
-      if (monthHolidays.length) {
+      if (monthSummary.length) {
         holEl.style.display = "block";
-        holEl.innerHTML = monthHolidays.map(h => `<div>${h}</div>`).join("");
+        holEl.innerHTML = monthSummary.map(h => `<div>${h}</div>`).join("");
       } else {
         holEl.style.display = "none";
         holEl.innerHTML = "";
@@ -928,8 +987,9 @@
       const [y, m, d] = selectedKey.split("-").map(Number);
       const dow = new Date(y, m - 1, d).getDay();
       const info = getDayData(y, m - 1, d);
-      const holBadge = info.holiday ? `<span class="badge holiday">* ${info.holiday}</span> ` : "";
-      let badge = info.leave
+      const holBadge = info.holiday ? `<span class="badge holiday">* ${info.holiday}</span>` : "";
+      const obsBadge = info.observance ? `<span class="badge obs">${info.observance}</span>` : "";
+      const badge = info.leave
         ? `<span class="badge leave">หมอลา</span>`
         : info.clinic
           ? `<span class="badge clinic">ออกตรวจและให้คำปรึกษา</span>`
@@ -952,7 +1012,7 @@
       document.getElementById("detailCard").innerHTML = `
         <div class="detail-head">
           <div class="detail-date">${thaiDateLabel(selectedKey)}</div>
-          <div>${holBadge}${badge}</div>
+          <div class="detail-badges">${holBadge}${obsBadge}${badge}</div>
         </div>
         ${body}
       `;
@@ -972,6 +1032,7 @@
             ? `<span class="badge clinic">ออกตรวจและให้คำปรึกษา</span>`
             : `<span class="badge consult">รับให้คำปรึกษา</span>`;
         const holText = info.holiday ? ` <strong style="color:${info.leave ? "#fef08a" : "#b91c1c"}">* ${info.holiday}</strong>` : "";
+        const obsText = info.observance ? ` <span class="badge obs">${info.observance}</span>` : "";
         const desc = info.leave
           ? "หมอลา"
           : [
@@ -982,7 +1043,7 @@
         if (info.holiday) itemCls.push("is-holiday");
         if (info.leave) itemCls.push("is-leave");
         html += `<div class="${itemCls.join(" ")}" data-key="${key}">
-          <div class="list-top"><span class="list-date">วัน${TH_DAYS[dow]}ที่ ${d}${holText}</span>${badge}</div>
+          <div class="list-top"><span class="list-date">วัน${TH_DAYS[dow]}ที่ ${d}${holText}${obsText}</span>${badge}</div>
           <div class="list-desc">${desc}${info.note ? ` — ${info.note}` : ""}</div>
         </div>`;
       }
@@ -1032,7 +1093,9 @@
     }
 
     // Navigation & Sync
-    document.getElementById("btnSyncNow").onclick = syncFromSheet;
+    document.getElementById("btnSyncNow").onclick = async () => {
+      await Promise.all([syncFromSheet(), syncHolidaysFromCalendar()]);
+    };
     document.getElementById("prevMonth").onclick = () => {
       curMonth--; if (curMonth < 0) { curMonth = 11; curYear--; }
       selectedKey = formatKey(curYear, curMonth, 1);
@@ -1177,7 +1240,9 @@
       reader.readAsText(file);
     };
 
+    loadCachedHolidays();
     syncFromSheet();
+    syncHolidaysFromCalendar();
   </script>
 </body>
 </html>
