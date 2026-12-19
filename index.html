@@ -172,6 +172,11 @@
       background: var(--brand); color: #fff; width: 22px; height: 22px; border-radius: 50%;
       display: inline-flex; align-items: center; justify-content: center;
     }
+    .day-cell.weekend:not(.is-leave):not(.today) .day-num,
+    .weekdays div:first-child,
+    .weekdays div:last-child {
+      color: #7f1d1d;
+    }
     .day-cell.is-leave { background: var(--leave-bg) !important; border-color: #b91c1c !important; color: #fff; }
     .day-cell.is-leave.is-holiday { background: var(--leave-holiday-bg) !important; border-color: var(--leave-holiday-line) !important; }
     .day-cell.is-leave .day-num { color: #fff; font-weight: 700; }
