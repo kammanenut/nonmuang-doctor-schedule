@@ -321,7 +321,6 @@
       <span class="legend-item"><span class="dot clinic"></span>ออกตรวจ</span>
       <span class="legend-item"><span class="dot consult"></span>รับให้คำปรึกษา</span>
       <span class="legend-item"><span class="dot leave"></span>หมอลา</span>
-      <span class="legend-item"><span class="dot obs"></span>วันสำคัญ</span>
       <span class="legend-item"><strong style="color:#b91c1c">*</strong> วันหยุดราชการ </span>
     </div>
 
@@ -721,7 +720,6 @@
           const dots = [];
           if (info.clinic) dots.push(`<span class="dot clinic"></span>`);
           if (info.consult1 || info.consult2) dots.push(`<span class="dot consult"></span>`);
-          if (info.observance) dots.push(`<span class="dot obs"></span>`);
           bottom = `<div class="dots">${dots.join("")}</div>`;
         }
         html += `<div class="${cls.join(" ")}" data-key="${key}">${star}<span class="day-num">${d}</span>${hShort || oShort}${bottom}</div>`;
