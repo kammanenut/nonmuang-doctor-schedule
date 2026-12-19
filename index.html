@@ -819,7 +819,9 @@
         consult2: "16.30 - 24.00 น.(นอกเวลาราชการ)",
         note: ""
       };
-      const merged = { ...base, ...(remoteOverrides[key] || {}), ...(state.overrides[key] || {}) };
+      const cleanRemote = { ...(remoteOverrides[key] || {}) };
+if (!cleanRemote.holiday) delete cleanRemote.holiday;
+const merged = { ...base, ...cleanRemote, ...(state.overrides[key] || {}) };
       if (merged.holiday && dow === 2) merged.clinic = "";
       return merged;
     }
